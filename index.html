@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCU Ultimate Matrix (2008 - 2026)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom Interactive Cursor Style */
+        #custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: rgba(239, 68, 68, 0.3);
+            border: 1px solid rgba(239, 68, 68, 0.8);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-family: monospace;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+        }
+        #custom-cursor.hovered {
+            width: 60px;
+            height: 60px;
+            background: rgba(239, 68, 68, 0.6);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        /* Text Reveal Animation helper */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-950">
+
+    <!-- CUSTOM CURSOR -->
+    <div id="custom-cursor" class="hidden md:flex"></div>
+
+    <!-- FIXED HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 p-6 backdrop-blur-md bg-slate-950/40 border-b border-white/10 flex justify-between items-center">
+        <h1 class="text-2xl font-black tracking-wider uppercase bg-gradient-to-r from-red-600 to-amber-500 bg-clip-text text-transparent">
+            MCU Matrix <span class="text-xs text-white/50 block font-normal">2008 - 2026 Infinity & Beyond</span>
+        </h1>
+        <div class="flex items-center gap-4">
+            <!-- AUDIO TOGGLE BUTTON -->
+            <button onclick="toggleAudio()" id="audio-btn" class="text-xs font-mono border border-white/10 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-all text-slate-400">
+                🔊 SOUND: ON
+            </button>
+            <div class="text-xs font-mono text-white/60 hidden sm:block">THE ULTIMATE VISUAL CHRONOLOGY</div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="h-screen w-full flex flex-col justify-center items-center text-center px-4 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.15)_0,transparent_60%)] animate-pulse"></div>
+        <div class="z-10 max-w-4xl">
+            <span class="text-red-500 font-mono text-xs tracking-widest uppercase mb-4 inline-block border border-red-500/30 px-3 py-1 rounded-full bg-red-500/5">
+                The Complete Cinematic Universe
+            </span>
+            <h2 class="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-6">
+                34 Movies.<br>One Legacy.
+            </h2>
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-8 font-light">
+                2008 Iron Man ගේ උපතේ සිට Marvel සිනමා විශ්වයේ සියලුම ჩිත්‍රපට 34 හි ගැඹුරු සිංහල විචාර සහ නිල සිනමා පෝස්ටර් එකතුව. Scroll කරලා කාලය හරහා ගමන් කරන්න.
+            </p>
+
+            <!-- SEARCH & ADVANCED FILTER CONTROLS -->
+            <div class="max-w-2xl mx-auto mb-12 space-y-4 relative z-20">
+                <div class="flex gap-2">
+                    <input type="text" id="movie-search" placeholder="Search movies by title..." class="w-full px-5 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/50 font-mono text-sm transition-all">
+                    
+                    <!-- ADVANCED DROPDOWN FILTERS -->
+                    <select id="rating-filter" onchange="updateAdvancedFilters()" class="px-3 bg-slate-900 border border-white/10 rounded-xl text-xs font-mono text-slate-300 focus:outline-none focus:border-red-500/50">
+                        <option value="all">All Ratings</option>
+                        <option value="4.5">⭐ 4.5 & Above</option>
+                        <option value="4.0">⭐ 4.0 & Above</option>
+                    </select>
+
+                    <select id="sort-order" onchange="updateAdvancedFilters()" class="px-3 bg-slate-900 border border-white/10 rounded-xl text-xs font-mono text-slate-300 focus:outline-none focus:border-red-500/50">
+                        <option value="asc">Year: Old to New</option>
+                        <option value="desc">Year: New to Old</option>
+                    </select>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-2" id="filter-tabs">
+                    <button onclick="filterMovies('all')" class="phase-tab px-4 py-1.5 rounded-full border border-red-500 bg-red-500/10 text-white font-mono text-xs transition-all">All Movies</button>
+                    <button onclick="filterMovies('Phase 1')" class="phase-tab px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-400 font-mono text-xs hover:border-white/30 transition-all">Phase 1</button>
+                    <button onclick="filterMovies('Phase 2')" class="phase-tab px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-400 font-mono text-xs hover:border-white/30 transition-all">Phase 2</button>
+                    <button onclick="filterMovies('Phase 3')" class="phase-tab px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-400 font-mono text-xs hover:border-white/30 transition-all">Phase 3</button>
+                    <button onclick="filterMovies('Phase 4')" class="phase-tab px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-400 font-mono text-xs hover:border-white/30 transition-all">Phase 4</button>
+                    <button onclick="filterMovies('Phase 5')" class="phase-tab px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-400 font-mono text-xs hover:border-white/30 transition-all">Phase 5</button>
+                </div>
+            </div>
+
+            <div class="text-slate-500 text-sm font-mono animate-bounce">
+                <span>SCROLL DOWN TO EXPLORE THE TIMELINE ↓</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLL TIMELINE WRAPPER -->
+    <div id="timeline-trigger" class="relative overflow-hidden">
+        <!-- CUSTOM TIMELINE PROGRESS BAR -->
+        <div class="absolute top-4 left-0 w-full h-[2px] bg-white/5 z-30">
+            <div id="timeline-progress" class="h-full w-0 bg-gradient-to-r from-red-600 to-amber-500 transition-all duration-100"></div>
+        </div>
+        <div id="timeline-container" class="h-screen flex items-center gap-12 pl-24 pr-[50vw] w-fit bg-slate-900/10">
+            <!-- Movies will be injected here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- DYNAMIC REVIEW PANEL -->
+    <section id="review-panel" class="py-24 px-6 md:px-12 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 transition-all duration-700 border-t border-white/10 hidden relative overflow-hidden">
+        <div class="max-w-4xl mx-auto space-y-8 relative z-10">
+            
+            <div class="space-y-4 text-center md:text-left">
+                <span class="text-xs font-mono px-3 py-1 bg-white/10 rounded-full text-slate-300 border border-white/10">
+                    ACTIVE REVIEW SCREEN
+                </span>
+                <h2 id="review-title" class="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white pt-2 reveal-text">
+                    Movie Title
+                </h2>
+                
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-6 font-mono text-sm pt-2">
+                  <div>
+                    <span class="text-slate-400 block text-xs">RELEASE YEAR</span>
+                    <span id="review-year" class="font-bold text-lg text-white">2018</span>
+                  </div>
+                  <div class="hidden md:block w-px h-8 bg-white/20"></div>
+                  <div>
+                    <span class="text-slate-400 block text-xs">CRITIC SCORE</span>
+                    <span id="review-rating" class="font-bold text-lg text-amber-400">4.9 / 5.0</span>
+                  </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-black/40 border border-white/5 rounded-2xl backdrop-blur-md">
+                <p id="review-quote" class="text-xl md:text-2xl font-serif italic text-amber-200/90 text-center reveal-text">
+                    "Quote"
+                </p>
+            </div>
+
+            <div class="bg-slate-950/60 border border-white/10 p-8 md:p-10 rounded-3xl backdrop-blur-lg shadow-2xl relative">
+                <div class="text-red-500 font-mono text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
+                    ⚠ In-Depth Analytical Review
+                </div>
+                <p id="review-text" class="text-base md:text-lg text-slate-200 font-light leading-relaxed mb-6 text-justify reveal-text">
+                    Review Go Here...
+                </p>
+                <div class="border-t border-white/10 pt-6 flex justify-between items-center text-xs font-mono text-slate-500">
+                    <span>AUTHORED BY GEMINI CINEMA LAB</span>
+                    <span class="px-2 py-1 bg-red-500/10 text-red-400 rounded border border-red-500/20">VERIFIED</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FLOATING BACK TO TIMELINE BUTTON -->
+    <button id="back-to-timeline" onclick="scrollToTimeline()" class="fixed bottom-8 right-8 z-50 bg-red-600 hover:bg-red-700 text-white font-mono text-xs px-5 py-3 rounded-xl shadow-2xl border border-red-500/50 hidden items-center gap-2 transition-all hover:scale-105 active:scale-95">
+        ← BACK TO TIMELINE
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/5 text-center text-xs font-mono text-slate-600">
+        <p>© 2026 MCU Ultimate Matrix Project. Powered by GSAP & HTML5.</p>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- JAVASCRIPT CORNER WITH NETFLIX LINKS -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 34 Movies Mapped with active Netflix direct links and added Phase information
+        const marvelMovies = [
+            { id: "iron-man", phase: "Phase 1", year: "2008", title: "Iron Man", rating: "4.9", bg: "from-slate-950 via-amber-950 to-slate-950", poster: "ironman2008.jpeg", watch: "https://www.netflix.com/title/70080038", quote: "I am Iron Man.", review: "මුළු සිනමා ඉතිහාසයම වෙනස් කරපු, MCU එකේ ආරම්භක සිනමාපටය. රොබට් ඩවුනි ජූනියර් තමන්ගේ රංගන ප්‍රතිභාවෙන් ටෝනි ස්ටාර්ක්ගේ චරිතයට උපරිම සාධාරණයක් ඉටු කරනවා. ආත්මාර්ථකාමී ආයුධ ව්‍යාපාරිකයෙකුගේ සිට ලෝකය බේරන වීරයෙක් දක්වා සිදුවන පරිවර්තනය මෙහි අලංකාරව පෙන්වනවා. මෙහි ඇති CGI"*10/10*" තාක්ෂණය අදටත් ඉතා ඉහළ mට්ටමක පවතිනවා. සුපිරි වීර සිනමාවට අලුත්ම mුහුණුවරක් දුන්, Marvel අධිරාජ්‍යයේ අත්තිවාරම දැමූ සැබෑ mාස්ටර්පීස් එකක් ලෙස මෙය හැඳින්විය හැකියි." },
+            { id: "incredible-hulk", phase: "Phase 1", year: "2008", title: "The Incredible Hulk", rating: "3.5", bg: "from-slate-950 via-emerald-950 to-slate-950", poster: "hulk2008.jpeg", watch: "https://www.netflix.com/title/70087537", quote: "Hulk smash!", review: "එඩ්වඩ් නෝටන් බෲස් බැනර් ලෙස රංගනයෙන් දායක වූ, තරමක් වෙනස් mුහුණුවරක් ගත් සිනමාපටයක්. බෲස් තමන්ගේ ඇතුළේ ඉන්න රාක්ෂයා පාලනය කරගන්න දරන උත්සාහය සහ හමුදාවෙන් බේරී පැන යන ආකාරය මෙහි ප්‍රධාන තේමාවයි. ඇක්ෂන් දර්ශන ඉතා ප්‍රචණ්ඩ සහ වේගවත් ස්වභාවයක් ගන්නවා. පසුකාලීනව හල්ක්ගේ චරිතය වෙනස් වීමට වඩා මෙහි සිටි හල්ක් වඩාත් رෞද්‍ර සහ බියකරු ලෙස නිරූපණය කර තිබීම විශේෂත්වයක්. MCU එකේ සෙසු චිත්‍රපට හා සසඳන විට මෙය තරමක් පසුපසින් සිටියත් ඇක්ෂන් රසිකයින්ට හොඳ අත්දැකීමක්." },
+            { id: "iron-man-2", phase: "Phase 1", year: "2010", title: "Iron Man 2", rating: "3.9", bg: "from-slate-950 via-red-950 to-slate-950", poster: "ironman22010.jpeg", watch: "https://www.netflix.com/title/70113005", quote: "Sir, I'm gonna have to ask you to exit the donut.", review: "ටෝනි ස්ටාර්ක්ගේ ආකර්ෂණීය බව තවදුරටත් ඉදිරියට රැගෙන යන සිනමාපටය. මෙහිදී බ්ලැක් විඩෝ (Black Widow) සහ වෝ mැෂින් (War Machine) වැනි ප්‍රධාන චරිත MCU එකට හඳුන්වා දෙනවා. ටෝනි තමන්ගේ පපුවේ ඇති Arc Reactor එක නිසා සිදුවන ලෙඩවීම් සහ විප්ලෑෂ් නම් නව සතුරා සමඟ සටන් කිරීම මෙහි දැකගත හැකියි. privilaged පළමු චිත්‍රපටය තරම්ම සර්ව සම්පූර්ණ නොවුණත්, Avengers කණ්ඩායම ගොඩනැගීමට අවශ්‍ය පාර කපන වැදගත් සන්ධිස්ථානයක් ලෙස මෙය හඳුන්වා දිය හැකියි." },
+            { id: "thor", phase: "Phase 1", year: "2011", title: "Thor", rating: "3.8", bg: "from-slate-950 via-cyan-950 to-slate-950", poster: "thor2011.jpeg", watch: "https://www.netflix.com/title/70141586", quote: "Another!", review: "MCU විශ්වයට පිටසක්වල සහ දෙවියන් පිළිබඳ සංකල්පය ගෙන ආ පළමු චිත්‍රපටය. ඇස්ගාඩ් රාජ්‍යයේ ඔටුන්න හිමි කුමාරයා වන තෝර්, තමන්ගේ අහංකාරකම නිසා පෘථිවියට පිටුවහල් කරනු ලබනවා. එහිදී ඔහු සැබෑ වීරයෙක් සහ නිහතමානී පුද්ගලයෙක් වීමට ඉගෙන ගන්නා ආකාරය මෙහි අන්තර්ගතයි. crumbs හෙම්ස්වර්ත් තෝර් ලෙසත්, ටොම් හිඩ්ල්ස්ටන් ලෝකි ලෙසත් කරන රංගනය විශිෂ්ටයි. විශේෂයෙන්ම ලෝකි වැනි MCU එකේ හොඳම දුෂ්ටයෙකුගේ උපත සිදුවන්නේ මෙම සිනමාපටයෙන්." },
+            { id: "captain-america-1", phase: "Phase 1", year: "2011", title: "Captain America: The First Avenger", rating: "4.0", bg: "from-slate-950 via-blue-950 to-slate-950", poster: "ca.jpeg", watch: "https://www.netflix.com/title/70137736", quote: "I can do this all day.", review: "දෙවන ලෝක යුද සමය පසුබිම් කරගත්, ස්ටීව් رොජර්ස් නම් කෙට්ටු, දුර්වල තරුණයා සුපිරි සෙබළෙකු බවට පත්වන හැඟීම්බර කතාවක්. දේශප්‍රේමය, කැපවීම සහ සැබෑ වීරත්වයේ ලක්ෂණ මෙහි mැනවින් පෙන්වා දෙනවා. හයිඩ්‍රා සංවිධානය සහ رෙඩ් ස්කල් සමඟ කරන සටන mෙන්ම කැප්ටන් ඇමරිකා වසර 70ක් අයිස් අතර සිරවීමට සිදුවන ඛේදනීය අවසානය මෙහි අන්තර්ගතයි. පළමු Avengers චිත්‍රපටයට සෘජුවම සම්බන්ධ වන වැදගත්ම පසුබිම් කතාවක් ලෙස මෙය සිනමා රසිකයින්ගේ පැසසුමට ලක්වුණා." },
+            { id: "avengers", phase: "Phase 1", year: "2012", title: "The Avengers", rating: "4.8", bg: "from-slate-950 via-sky-950 to-slate-950", poster: "avg2012.jpeg", watch: "https://www.netflix.com/title/70217913", quote: "We have a Hulk.", review: "සිනමා ඉතිහාසයේ දැවැන්තම සන්ධිස්ථානයක් සනිටුහන් කරමින්, ලොව ප්‍රධානතම සුපිරි වීරයන් පස්දෙනා එකම තිරයකට ගෙන ආ ඓතිහාසික චිත්‍රපටය. ලෝකි විසින් මෙහෙයවන චිටෝරි හමුදාවෙන් නිဝ်යෝර්ක් නගරය බේරාගැනීමට Avengersලා එකතු වන ආකාරය සිරාවටම සුපිරි. ජොස් වීඩන්ගේ අධ්‍යක්ෂණය සහ චරිත අතර ඇති කෙටි හාස්‍යජනක දෙබස් සිනමාපටය පුරාම රසය რඳවා තබාගන්නවා. අවසාන සටන සිනමා ඉතිහාසයේ හොඳම ඇක්ෂන් දර්ශනයක් ලෙස සැලකෙන අතර, MCU Phase 1 හි අති සාර්ථක නිමාව මෙයින් සනිටුහන් වෙනවා." },
+            { id: "iron-man-3", phase: "Phase 2", year: "2013", title: "Iron Man 3", rating: "4.1", bg: "from-slate-950 via-zinc-900 to-slate-950", poster: "im3.jpeg", watch: "https://www.netflix.com/title/70251894", quote: "My armor was never a distraction or a hobby, it was a cocoon.", review: "නිဝ်යෝර්ක් සටනින් පසු ටෝනි ස්ටාර්ක් මුහුණ දෙන මානසික කැලඹීම (PTSD) සහ ඉන් මිදීමට ඔහු දරන උත්සාහය මෙහි මනාව නිරූපණය කර තිබෙනවා. සන්නාහයක් නොමැතිව වුවද ටෝනි යනු සැබෑ වීරයෙක් සහ නව නිපැයුම්කරුවෙක් බව ඔප්පු කරන කතාවක්. mැන්ඩරින් නම් සතුරා වටා ගෙතුණු කතාවේ twist එක සමහර රසිකයින්ට ප්‍රශ්නයක් වුවද, චිත්‍රපටයේ ඇක්ෂන් සහ අවසානයේ සියලු සන්නාහයන් පුපුරුවා හරින දර්ශනය ඉතාමත් සිත්ගන්නාසුළුයි. ටෝනි ස්ටාර්ක්ගේ තනි චිත්‍රපට පෙළගැස්මේ අවසානය මෙයයි." },
+            { id: "thor-dark-world", phase: "Phase 2", year: "2013", title: "Thor: The Dark World", rating: "3.4", bg: "from-slate-950 via-slate-900 to-slate-950", poster: "thor2013.jpeg", watch: "https://www.netflix.com/title/70275524", quote: "I should like that.", review: "MCU චිත්‍රපට අතරින් තරමක් දුර්වල යැයි විචාරකයින් පවසන නමුත් Infinity Stones කතාවට අත්‍යවශ්‍ය මාලකීත් සහ Reality Stone (Aether) හඳුන්වා දෙන චිත්‍රපටය. ඇස්ගාඩ් රාජ්‍යයේ අඳුරු පැත්ත සහ ඩාර්ක් එල්ව්ස්ලා සමඟ සිදුවන සටන් මෙහි අන්තර්ගතයි. චිත්‍රපටයේ ඇති හොඳම කොටස වන්නේ තෝර් සහ ලෝකි අතර ඇති සහෝදර බැඳීම සහ ලෝකිගේ සුපුරුදු පාවාදීම් කලාවයි. දෘශ්‍ය ප්‍රයෝග අතින් ඉහළ වුවද කතාවේ වේගය සහ සතුරාගේ දුර්වල බව නිසා මෙය සාමාන්‍ය mැදිරි මට්ටමේ චිත්‍රපටයක් බවට පත්වුණා." },
+            { id: "captain-america-2", phase: "Phase 2", year: "2014", title: "Captain America: The Winter Soldier", rating: "4.8", bg: "from-slate-950 via-neutral-900 to-slate-950", poster: "ca2.jpeg", watch: "https://www.netflix.com/title/70293643", quote: "I'm with you 'til the end of the line.", review: "සුපිරි වීර චිත්‍රපට කලාව දේශපාලන කුමන්ත්‍රණ සහ ඔත්තු බැලීමේ (Spy-Thriller) mට්ටමට ඔසවා තැබූ MCU එකේ හොඳම චිත්‍රපටයක්. රූසෝ සහෝදරයන්ගේ විශිෂ්ට අධ්‍යක්ෂණය මෙයින් ඇරඹෙනවා. ෂීල්ඩ් (S.H.I.E.L.D.) සංවිධානය තුළ සිටින හයිඩ්‍රා ද්‍රෝහීන් සහ ස්ටීව්ගේ පැරණි මිතුරා වන බකී බාන්ස් (Winter Soldier) ලෙස පැමිණීම කතාව කුතුහලයෙන් ඉදිරියට ගෙන යනවා. මෙහි ඇති ලිෆ්ට් එක ඇතුළේ සටන (Elevator Fight) සහ තාත්වික සටන් දර්ශන සිනමා රසිකයන් අතර සදාකාලික mතකයන් බවට පත්වුණා." },
+            { id: "gotg-1", phase: "Phase 2", year: "2014", title: "Guardians of the Galaxy", rating: "4.6", bg: "from-slate-950 via-purple-900 to-slate-950", poster: "gg2014.jpeg", watch: "https://www.netflix.com/title/70301645", quote: "We are Groot.", review: "කවුරුත් නොදැන සිටි අභ්‍යවකාශ හොරු رැලක් ලෝකයේ ආදරය දිනාගත් සුපිරි වීරයන් බවට පත්කළ ජේම්ස් ගන්ගේ විශ්මයජනක නිර්මාණය. ස්ටාර් ලෝඩ්, ගමෝරා, ඩ්‍රැක්ස්, රොකට් සහ ගෲට්ගේ එකතුව පට්ටm කොmඩි සහ ඇක්ෂන් අත්දැකීමක් ගෙන දෙනවා. 70 සහ 80 දශකවල සුපිරි සින්දු පසුබිමෙන් වාදනය වෙමින් කොස්මික් ලෝකයේ සිදුවන මේ සටන, Power Stone එක වටා ගෙතී පවතිනවා. Marvel චිත්‍රපටවලට අලුත්ම, සජීවී සහ වර්ණවත් mුහුණුවරක් එකතු කළ සුවිශේෂී සිනමාපටයක් ලෙස මෙය හැඳින්විය හැකියි." },
+            { id: "age-of-ultron", phase: "Phase 2", year: "2015", title: "Avengers: Age of Ultron", rating: "4.2", bg: "from-slate-950 via-cyan-900 to-slate-950", poster: "avg2015.jpeg", watch: "https://www.netflix.com/title/70313501", quote: "There are no strings on me.", review: "ටෝනි ස්ටාර්ක් විසින් නිර්මාණය කරන කෘතිම බුද්ධියක් (AI) වන අල්ට්‍රෝන්, mිනිස් සංහතියm විනාශ කිරීමට උත්සාහ කිරීම මෙහි ප්‍රධාන කතාවයි. මෙයින් ස්කාර්ලට් විච් (Scarlet Witch), ක්වික්සිල්වර් සහ විෂන් (Vision) වැනි ප්‍රධාන චරිත රාශියක් MCU එකට එකතු වෙනවා. හල්ක්බස්ටර් (Hulkbuster) සන්නාහය සහ හල්ක් අතර සිදුවන සටන මෙහි ඇති සුවිශේෂීම ඇක්ෂන් දර්ශනයයි. Infinity War සහ Endgame සඳහා අවශ්‍ය බොහොමයක් පසුබිම් කරුණු සහ ඉඟි රාශියක් මෙම චිත්‍රපටය තුළ අන්තර්ගත කර තිබීම විශේෂත්වයක්." },
+            { id: "ant-man", phase: "Phase 2", year: "2015", title: "Ant-Man", rating: "4.0", bg: "from-slate-950 via-yellow-950 to-slate-950", poster: "at15.jpeg", watch: "https://www.netflix.com/title/80036109", quote: "Second chances don't come around everywhere.", review: "සිරගෙයින් නිදහස් වන ස්කොට් ලෑන්ග් නම් සොරෙකු, ශරීරය කුඩා කළ හැකි සුවිශේෂී ඇඳුමක් ආධාරයෙන් සුපිරි වීරයෙක් වන ආකාරය පෙන්වන හාස්‍යජනක සිනමාපටයක්. පෝල් රඩ්ගේ رංගනය සහ කූඹින් සමඟ කරන වැඩකිඩ මෙහි අපූරුවට නිරූපණය කර තිබෙනවා. mැක්රෝ mට්ටමේ සිට mයික්‍රෝ (Quantum) mට්ටම දක්වා කැmරාකරණයසිදුවන ආකාරය තාක්ෂණික අතින් ඉතා විශිෂ්ටයි. Phase 2 හි අවසානය සනිටුහන් කළ මෙම චිත්‍රපටය, පවුලේ සැmට එකට නැරඹිය හැකි සැහැල්ලු සහ විනෝදකාmී එකක්." },
+            { id: "civil-war", phase: "Phase 3", year: "2016", title: "Captain America: Civil War", rating: "4.9", bg: "from-slate-950 via-red-950 to-slate-950", poster: "cv.jpeg", watch: "https://www.netflix.com/title/80065182", quote: "He's my friend. / So was I.", review: "Avengersලා දෙකට බෙදිලා ගහගන්න mැක්ස් ඇක්ෂන් ෆිල්ම් එකක්. رජයේ නීති mාලාවකට එකඟ වීම සහ නොවීම mත ටෝනි ස්ටාර්ක් සහ ස්ටීව් رොජර්ස් අතර ඇතිවන mතභේදය පසුව බකී නිසා දැවැන්ත යුද්ධයක් බවට පත්වෙනවා. බ්ලැක් පැන්තර් සහ ස්පයිඩර්mෑන් MCU එකට නිල වශයෙන් එකතු වෙන්නේ මෙහි ඇති සුප්‍රසිද්ධ එයාපෝට් සටනින්. අවසානයේ සැබෑ සතුරෙක් නොmැතිව වීරයන් අතර ඇතිවන වීරත්වය සහ කණ්ඩායම දෙකඩ වීම Infinity War එකට පාර කපන ආකාරය ඉතාmත් සාර්ථක ලෙස رූසෝ සහෝදරයන් අධ්‍යක්ෂණය කර තිබෙනවා." },
+            { id: "doctor-strange", phase: "Phase 3", year: "2016", title: "Doctor Strange", rating: "4.5", bg: "from-slate-950 via-purple-950 to-slate-950", poster: "ds.jpeg", watch: "https://www.netflix.com/title/80108233", quote: "Dormammu, I've come to bargain!", review: "MCU එකට mැජික්, mායාවන් සහ mල්ටිවර්ස් (Multiverse) සංකල්පය හඳුන්වා දුන්න mාස්ටර්පීස් එක. දක්ෂ නහර වෛද්‍යවරයකු වන ස්ටීවන් ස්ට්‍රේන්ජ් අනතුරකින් පසු තමන්ගේ දෑත් සුවකර ගැනීමට ගොස් අද්භූත බලයන් ප්‍රගුණ කර Sorcerer Supreme බවට පත්වන ආකාරය මෙහි දැක්වෙනවා. නගර කැරකෙමින් සිදුවන කැලිඩොස්කෝප් වැනි දෘශ්‍ය ප්‍රයෝග සිනමාපටයට ඔස්කාර් නිර්දේශ පවා ලබා දුන්නා. අවසානයේ ඩාර්ක් ඩයිmෙන්ෂන් එකේ ඩෝmාmු සමඟ කරන ටයිm ලූප් සටන සිනමා ඉතිහාසයේ දක්නට ලැබෙන බුද්ධිmත්ම අවසානයක්." },
+            { id: "gotg-2", phase: "Phase 3", year: "2017", title: "Guardians of the Galaxy Vol. 2", rating: "4.0", bg: "from-slate-950 via-pink-950 to-slate-950", poster: "gg2.jpeg", watch: "https://www.netflix.com/title/80156484", quote: "He may have been your father, boy, but he wasn't your daddy.", review: "පට්ටm කොmඩි සහ සුපිරි සින්දු සෙට් එකක් තියෙන, හැඟීම්බර අවසානයක් තියෙන කොස්mิක් ෆිල්ම් එකක්. ස්ටාර් ලෝඩ් තමන්ගේ සැබෑ පියා වන ඊගෝ (Ego) නම් සජීවී ග්‍රහලෝකය හmුවීම සහ ඔහුගේ නපුරු අභිප්‍රායන් තේරුම් ගැනීම මෙහි ප්‍රධාන කතාවයි. බේබි ගෲට්ගේ ආකර්ෂණීය දර්ශන සහ යොන්ඩු (Yondu) තමන්ගේ පුත්‍රයෙකු mෙන් ස්ටාර් ලෝඩ් බේරා ගැනීමට කරන ජීවිත පූජාව ඕනෑම කෙනෙකුගේ ඇසට කඳුලක් උනන සුළුයි. පවුල සහ සැබෑ බැඳීම් පිළිබඳ ලස්සන පණිවිඩයක් දෙන වර්ණවත් චිත්‍රපටයක්." },
+            { id: "homecoming", phase: "Phase 3", year: "2017", title: "Spider-Man: Homecoming", rating: "4.2", bg: "from-slate-950 via-blue-950 to-slate-950", poster: "sp1.jpeg", watch: "https://www.netflix.com/title/80166365", quote: "If you're nothing without this suit, then you shouldn't have it.", review: "ටෝනි ස්ටාර්ක්ගේ උදව්වෙන් පීටර් පාකර් හයිස්කූල් යන ගමන් වීරයෙක් වෙන්න ට්‍රයි කරන ලස්සන ස්පයිඩි ෆිල්ම් එක. මෙහි සිටින වල්චර් (Vulture) නම් සතුරා පීටර්ගේ පෙම්වතියගේ පියා බව හෙළිවන දර්ශනය සිනmාහල් mවිතයට පත්කළ සුවිශේෂී අවස්ථාවක්. ටොම් හොලන්ඩ් නව යොවුන් වියේ පසුවන ස්පයිඩර්mෑන්ගේ චරිතයට උපරිm සාධාරණයක් ඉටු කරනවා. අනවශ්‍ය ලෙස ලොකු විනාශයන් පෙන්වන්නේ නැතිව, නගරයේ සාmාන්‍ය ජනතාව බේරන 'Friendly Neighbor' ස්වභාවය මෙහි mනාව ආරක්ෂා කර තිබෙනවා." },
+            { id: "ragnarok", phase: "Phase 3", year: "2017", title: "Thor: Ragnarok", rating: "4.7", bg: "from-slate-950 via-amber-950 to-slate-950", poster: "thor17.jpeg", watch: "https://www.netflix.com/title/80181580", quote: "Are you Thor, the God of Hammers?", review: "තෝර්ගේ කැරැක්ටර් එක සම්පූර්ණයෙන්ම වෙනස් කරපු, වකාන්ඩා වලට කලින් ආපු පට්ටම කලර්ෆුල් කොමඩි ඇක්ෂන් එක. හායිකා වයිටිටිගේ අධ්‍යක්ෂණය යටතේ තෝර්ගේ කොණ්ඩය කපා, මිටිය පවා අහිමි කර සකාර ග්‍රහලෝකයේ සිරකරුවෙකු කරනවා. එහිදී හල්ක් සහ ලෝකි සමඟ එකතු වී තමන්ගේ නපුරු සහෝදරිය වන හෙලා (Hela) ගෙන් ඇස්ගාඩ් රාජ්‍යය බේරා ගැනීමට තෝර් සටන් වදිනවා. සිනමාපටය පුරාම ඇති ඉහළ හාස්‍ය රසය සහ ඉමිග්‍රන්ට් සින්දුව පසුබිමෙන් යන සටන් දර්ශන මෙයට ඉහළ ප්‍රේක්ෂක ප්‍රතිචාර ලබා දුන්නා." },
+            { id: "black-panther", phase: "Phase 3", year: "2018", title: "Black Panther", rating: "4.6", bg: "from-slate-950 via-fuchsia-950 to-slate-950", poster: "bp1.jpeg", watch: "https://www.netflix.com/title/80190823", quote: "Wakanda Forever!", review: "ලෝකයෙන් සැඟවුණු, ---- තාක්ෂණයෙන් අතිශය දියුණු වකාන්ඩා රාජ්‍යයේ අලංකාරය සහ සංස්කෘතිය ලොවට පෙන්වූ ඔස්කාර් සම්මාන 3ක් දිනූ විශිෂ්ට සිනමා කෘතියක්. චැඩ්වික් බෝස්මන් ටිචාලා (Black Panther) ලෙස අමරණීය රංගනයක නිරූපණය කරනවා. මයිකල් බී. ජෝර්ඩන් විසින් රඟපෑ කිල්මොන්ගර්ගේ චරිතය MCU ඉතිහාසයේ සාධාරණ මතවාදයක් වෙනුවෙන් සටන් වැදුණු හොඳම දුෂ්ටයෙකු ලෙස සැලකෙනවා. අප්‍රිකානු සංගීතය සහ ඇඳුම් නිර්මාණ මෙන්ම වකාන්ඩා හි දෘශ්‍ය සෞන්දර්යය මෙයට සුවිශේෂී අනන්‍යතාවයක් ලබා දෙනවා." },
+            { id: "infinity-war", phase: "Phase 3", year: "2018", title: "Avengers: Infinity War", rating: "4.9", bg: "from-slate-950 via-indigo-950 to-slate-950", poster: "iw.jpeg", watch: "https://www.netflix.com/title/80219127", quote: "You should have gone for the head.", review: "තානොස් වීරයන්ට කුඩු වෙන්න ගහලා, ඉන්ෆිනිටි ගල් 6m අරන් ලෝකෙන් භාගයක් අළු කරලා දාන MCU එකේ හොඳම ෆිල්ම් එකක්. වීරයන් රැසක් විවිධ ග්‍රහලෝක වලට බෙදී තානොස්ව නැවැත්වීමට දැවැන්ත සටනක නිරත වෙනවා. මෙහි ඇති වේගය සහ කුතුහලය තත්පරයකටවත් අඩු වෙන්නේ නැහැ. තෝර් වකාන්ඩා යුධ පිටියට පැමිණෙන දර්ශනය ප්‍රේක්ෂකාගාර දෙවනත් කළ සිනමා ඉතිහාසයේ දැවැන්තම අවස්ථාවක්. අවසානයේ දුෂ්ටයා ජයගෙන, අපේ ප්‍රියතම වීරයන් අප ඉදිරියේම අළු වී යාම සහ පවුලේ අය අහිමි වීම රසිකයන්ව දැඩි සේ කම්පනයට පත් කරනු ලැබුවා." },
+            { id: "antman-wasp", phase: "Phase 3", year: "2018", title: "Ant-Man and the Wasp", rating: "3.8", bg: "from-slate-950 via-yellow-950 to-slate-950", poster: "at2.jpeg", watch: "https://www.netflix.com/title/80221764", quote: "Hold on, you gave her wings?!", review: "Infinity War හි බරපතල මානසිකත්වයෙන් පසු පැමිණි, Endgame එකට පාර කපපු ක්වන්ටම් මානය (Quantum Realm) ගැන වැඩිදුර විස්තර හෙළි කරපු සැහැල්ලු ෆිල්ම් එකක්. ස්කොට් ලෑන්ග් සහ හෝප් (Wasp) එකතු වී ක්වන්ටම් මානයේ සිරවී සිටින හෝප්ගේ mව බේරා ගැනීමට මෙහෙයුමක නිරත වෙනවා. වස්තූන් ලොකු කුඩා කරමින් නගරය පුරාසිදුවන රථ වාහන හඹායෑම් දර්ශන ඉතාමත් විනෝදජනකයි. කෙසේ වුවද මෙහි පෝස්ට්-ක්‍රෙඩිට් දර්ශනයේදී මුළු පවුලම තානොස්ගේ ස්නැප් එකට අසුවී අළු වී යාම සහ ස්කොට් ක්වන්ටම් මානය තුළ සිරවීම මීළඟ mහා සිනමාපටයට පදනම දැමුවා." },
+            { id: "captain-marvel", phase: "Phase 3", year: "2019", title: "Captain Marvel", rating: "3.9", bg: "from-slate-950 via-teal-950 to-slate-950", poster: "cm.jpeg", watch: "https://www.netflix.com/title/80224169", quote: "I have nothing to prove to you.", review: "විශ්වයේ බලගතුම වීරවරියකගේ ආරම්භය සහ 90 දශකයේ තරුණ නික් ෆියුරිගේ අතීතය පෙන්වන අපූරු කතාවක්. බ්‍රී ලාර්සන් කැරොල් ඩැන්වර්ස් ලෙස ක්‍රී (Kree) සහ ස්ක්‍රල් (Skrull) පිටසක්වල ජීවීන් අතර මැදසිදුවන සටනකට මැදිහත් වෙනවා. තමන්ගේ සැබෑ මිනිස් මතකයන් සහ අසීමිත බලය හඳුනාගැනීමෙන් පසු ඇය විශ්වයේ ඕනෑම බලවේගයක් විනාශ කළ හැකි මට්ටමට පත්වෙනවා. 90 දශකයේ සංගීතය සහ කැට් කැරැක්ටර් එක (Goose) චිත්‍රපටයට අමතර ආකර්ෂණයක් ගෙන දෙනවා. රසිකයන් අතර මතභේද තිබුණද බිලියනකට වඩා ආදායම් ලැබූ චිත්‍රපටයක්." },
+            { id: "endgame", phase: "Phase 3", year: "2019", title: "Avengers: Endgame", rating: "5.0", bg: "from-slate-950 via-zinc-900 to-slate-950", poster: "avg2019.jpeg", watch: "https://www.netflix.com/title/81031647", quote: "And I... am... Iron Man.", review: "අවුරුදු 11ක සිනමා ඉතිහාසය සහ චිත්‍රපට 22ක සාර්ථක නිමාව සනිටුහන් කළ සිනමා ඉතිහාසයේ හැඟීම්බරම සහ දැවැන්තම Climax එක. වීරයන් කාලය හරහා ගොස් (Time Heist) නැවතත් ඉන්ෆිනිටි ගල් එකතු කර මියගිය පිරිස පණ ගැන්වීමට දරන උත්සාහය මෙහි දැක්වෙනවා. කැප්ටන් ඇමරිකා තෝර්ගේ මිටිය එසවීම සහ 'Avengers Assemble' කියන අවස්ථාව ප්‍රේක්ෂකයන්ගේ ජීවිතයේ අමතක නොවන සිනමා අත්දැකීමක්. අවසානයේ ටෝනි ස්ටාර්ක් ලෝකය බේරගන්න තමන්ගේ ජීවිතය පූජා කරන දර්ශනය මුළු සිනමා ශාලාවම හඬවනු ලැබූ ලෙජන්ඩරි අවසානයක්." },
+            { id: "far-from-home", phase: "Phase 3", year: "2019", title: "Spider-Man: Far From Home", rating: "4.3", bg: "from-slate-950 via-rose-950 to-slate-950", poster: "sp2.jpeg", watch: "https://www.netflix.com/title/81055822", quote: "Even dead, I'm the hero.", review: "ටෝනි ස්ටාර්ක්ගේ මරණයෙන් පසු පීටර් පාකර් දැඩි සේ කනගාටුවට පත් වෙමින්, තමන්ගේ පාසල් මිතුරන් සමඟ යුරෝපා සංචාරයක නිරත වන අතරතුර මුහුණ දෙන අභියෝග මෙහි දැක්වෙනවා. මිස්ටීරියෝ (Mysterio) නම් අලුත් වීරයෙක් ලෙස රඟපාන දුෂ්ටයාගේ දෘශ්‍ය මායාවන් (Illusion) වලට අහුවෙලා පීටර් පත්වන අසීරුතාවය තාක්ෂණික අතින් අති විශිෂ්ට ලෙස පෙන්වා දෙනවා. ටෝනිගේ තාක්ෂණයන් තමන් සතු කරගනිමින් පීටර් සැබෑ පරිණත ස්පයිඩර්මෑන් කෙනෙක් බවට පත්වෙනවා. අවසානයේ ජේ. ජෝනා ජේම්සන් විසින් ස්පයිඩර්මෑන් කවුද කියා ලෝකයටම හෙළි කරන පෝස්ට් ක්‍රෙඩිට් දර්ශනය මීළඟ චිත්‍රපටයට විශාල කුතුහලයක් ඉතිරි කළා." },
+            { id: "black-widow", phase: "Phase 4", year: "2021", title: "Black Widow", rating: "3.9", bg: "from-slate-950 via-red-900 to-slate-950", poster: "bw1.jpeg", watch: "https://www.netflix.com/title/81155986", quote: "I've lived a lot of lives before I was an Avenger.", review: "නටාෂා රොමානොෆ්ගේ අතීතය සහ Civil War චිත්‍රපටයෙන් පසු ඇයට සිදුවූ දේ පෙන්වන රුසියානු ඔත්තු බැලීමේ පසුබිම සහිත සිනමාපටයක්. ඇයගේ කුඩා කාලය, රෙඩ් රූම් (Red Room) පුහුණුව සහ ඇයගේ රුසියානු ව්‍යාජ පවුලේ සාමාජිකයන් වන යෙලේනා බෙලෝවා සහ රෙඩ් ගාඩියන් මෙහිදී අපට හමුවෙනවා. මෙහි ඇති ටාස්ක්මාස්ටර් (Taskmaster) නම් සතුරා වීරයන්ගේ සටන් ක්‍රම කොපි කරන ආකාරය සිත්ගන්නාසුළුයි. nටාෂා Avengers කණ්ඩායමට එකතු වීමට පෙර විඳි වේදනාව සහ කැපකිරීම් තේරුම් ගැනීමට මෙම චිත්‍රපටය උපකාරී වන අතර, යෙලේනාගේ... චරිතය ඉදිරි MCU එකට සාර්ථකව සම්බන්ධ කරනවා." },
+            { id: "shang-chi", phase: "Phase 4", year: "2021", title: "Shang-Chi", rating: "4.5", bg: "from-slate-950 via-amber-900 to-slate-950", poster: "l10.jpeg", watch: "https://www.netflix.com/title/81343162", quote: "If you aim at nothing, you hit nothing.", review: "MCU විශ්වයට චීන සටන් කලා (Martial Arts) සහ මිථ්‍යා සත්වයන්ගේ ලෝකය අලංකාර ලෙස එකතු කළ සිනමාපටයක්. ෂෑං-චි තමන්ගේ අමරණීය පියා වන වෙන්වු (Ten Rings සංවිධානයේ සැබෑ නායකයා) ගෙන් බේරී සාමාන්‍ය ජීවිතයක් ගත කිරීමට උත්සාහ කළද, පසුව තමන්ගේ පවුලේ උරුමය සහ බලවත් වළලු 10 කතාවට මැදිහත් වීමට司දුවනවා. මෙහි ඇති බස් එක ඇතුළේ සටන සහ ගොඩනැඟිලි බිත්ති මත සිදුවන සටන් දර්ශන මෑතකදී ආපු හොඳම සහ තාත්විකම සටන් ක්‍රමවේදයන් වේ. අවසානයේ සිදුවන ඩ්‍රැගන් සටන දෘශ්‍ය ප්‍රයෝග අතින් අතිශය ඉහළ මට්ටමක පවතිනවා." },
+            { id: "text-eternals", phase: "Phase 4", year: "2021", title: "Eternals", rating: "3.6", bg: "from-slate-950 via-yellow-900 to-slate-950", poster: "et.jpeg", watch: "https://www.netflix.com/title/81343158", quote: "We have loved these people since the day we arrived.", review: "ක්ලෝයි ෂාඕ නම් ඔස්කාර් සම්මානලාභී අධ්‍යක්ෂකවරිය අතින් නිමවුණු, වෙනදා Marvel චිත්‍රපට වලට වඩා වෙනස්ම දෘශ්‍ය රටාවක් සහ සෙමින් ගලායන ස්වභාවයක් ගත් සිනමාපටයක්. වසර 7000ක් තිස්සේ පෘථිවියේ මිනිසුන් ආරක්ෂා කරමින් ජීවත් වූ සෙලෙස්ටියල්ලා විසින් එවන ලද අමරණීය ජීවීන් 10 දෙනෙකු වටා කතාව ගෙතෙනවා. දේවියන්ට්ස් (Deviants) නම් සතුන් නැවත පැමිණීම නිසා මොවුන්ට නැවත එකතු වීමට සිදුවන අතර, පසුව තමන් ආ ආයතනයේ සැබෑ අඳුරු අරමුණ තේරුම් ගන්නවා. චිත්‍රපටයේ සිනමාකරණය (Cinematography) ඉතා ඉහළ වුවද චරිත ගොඩක් කෙටි කාලයකින් පෙන්වීමට යාම නිසා විචාරක ප්‍රතිචාර මධ්‍යස්ථ මට්ටමක පැවතුණා." },
+            { id: "no-way-home", phase: "Phase 4", year: "2021", title: "Spider-Man: No Way Home", rating: "4.9", bg: "from-slate-950 via-blue-900 to-slate-950", poster: "sp3.jpeg", watch: "https://www.netflix.com/title/81446738", quote: "With great power, there must also come great responsibility.", review: "පැරණි ස්පයිඩර්මෑන් රසිකයන්ගේ සිහින සැබෑ කරමින්, ටෝබි මැගුවර්, ඇන්ඩෲ ගාෆීල්ඩ් සහ ටොම් හොලන්ඩ් යන ස්පයිඩර්මෑන්ලා තිදෙනාම එකම තිරයකට ගෙන ආ මල්ටිවර්ස් මාස්ටර්පීස් එකක්. පීටර් තමන්ගේ අනන්‍යතාවය සැඟවීමට ඩොක්ටර් ස්ට්‍රේන්ජ් ලවා කරන mන්ත්‍රයක් වැරදීමෙන් පැරණි චිත්‍රපටවල සිටි ග්‍රීන් ගොබ්ලින්, ඩොක් ඔක් වැනි දුෂ්ටයන් පෘථිවියට පැමිණෙනවා. විලෙම් ඩැෆෝගේ ග්‍රීන් ගොබ්ලින් රංගනය අතිශය බියකරු සහ විශිෂ්ටයි. අවසානයේ වීරයන් තිදෙනා එකතු වී සතුරන් සුවපත් කරන දර්ශනය සහ පීටර්ට මුළු ලෝකයම අමතක වී යන හැඟීම්බර අවසානය සිනමා ඉතිහාසයේ නොමැකෙන සටහනක් තැබුවා." },
+            { id: "multiverse-madness", phase: "Phase 4", year: "2022", title: "Doctor Strange 2", rating: "4.1", bg: "from-slate-950 via-purple-900 to-slate-950", poster: "ds2.jpeg", watch: "https://www.netflix.com/title/81514051", quote: "I love you in every universe.", review: "සෑම්... රෙයිමිගේ අධ්‍යක්ෂණය යටතේ තරමත් බියකරු (Horror) ස්වභාවයක් ගත් මල්ටිවර්ස් සංචාරයක්. තමන්ගේ දරුවන් අහිමි වීම නිසා උමතු වන ස්කාර්ලට් විච් (වන්ඩා මැක්සිමොෆ්) ඇමරිකා චාවේස් නම් දැරියගේ මල්ටිවර්ස් හරහා යාමේ බලය පැහැර ගැනීමට උත්සාහ කරන අතර, ඩොක්ටර් ස්ට්‍රේන්ජ් ඇයව නැවැත්වීමට උත්සාහ කරනවා. මෙහි ඇති වකාන්ඩා ඇතුළු ඉලුමිනාටි (Illuminati) කණ්ඩායම වන්ඩා විසින් විනාශ කරන දර්ශන ඉතාමත් ප්‍රචණ්ඩ සහ ත්‍රාසජනකයි. වන්ඩාගේ චරිතයේ අඳුරු පරිණාමය සහ විවිධ විශ්වයන් වල සිටින ස්ට්‍රේන්ජ්ලාගේ සටන් දෘශ්‍ය අතින් ඉතාමත් රසවත් අත්දැකීමක් ගෙන දෙනවා." },
+            { id: "love-thunder", phase: "Phase 4", year: "2022", title: "Thor: Love and Thunder", rating: "3.5", bg: "from-slate-950 via-rose-900 to-slate-950", poster: "thor22.jpeg", watch: "https://www.netflix.com/title/81514050", quote: "I choose love.", review: "තෝර් තමන්ගේ පැරණි පෙම්වතිය වන ජේන් ෆොස්ටර් (දැන් Mighty Thor ලෙස මිටිය දරන) නැවත හමුවීම සහ දෙවියන්ව ඝාතනය කරන ගෝර් (Gorr the God Butcher) සමඟ කරන සටන මෙහි දැක්වෙනවා. ක්‍රිස්ටියන් බේල් ගෝර් ලෙස කළ රංගනය අති විශිෂ්ට වුවද, චිත්‍රපටයේ අනවශ්‍ය ලෙස යොදාගත් කොමඩි දර්ශන නිසා එහි තිබිය යුතු බරපතල බව ගිලිහී ගොස් තිබුණා. ජේන් ෆොස්ටර් පිළිකා රෝගයෙන් mියයන හැඟීම්බර කොටස සහ සෙවුස් දෙවියාගේ දර්ශන රසවත් වුවද, රසිකයන් බලාපොරොත්තු වූ මට්ටමට ළඟා වීමට මෙය අපොහොසත් වූ බව පොදු විචාරයයි." },
+            { id: "wakanda-forever", phase: "Phase 4", year: "2022", title: "Black Panther 2", rating: "4.3", bg: "from-slate-950 via-teal-900 to-slate-950", poster: "bp2.jpeg", watch: "https://www.netflix.com/title/81514052", quote: "Only the most broken people can be great leaders.", review: "රජු නොමැතිව වකාන්ඩා රාජ්‍යය මුහුණ දෙන අර්බුද සහ අලුත් බ්ලැක් පැන්තර් කෙනෙක් බිහිවන ආකාරය පෙන්වන ඉතාමත් ගෞරවනීය සහ හැඟීම්බර සිනමාපටයක්. සාගරයට යටින් පවතින තලෝකන් රාජ්‍යයේ නායකයා වන නැමෝර් (Namor) වකාන්ඩාවට එරෙහිව යුද්ධ ප්‍රකාශ කරනවා. ෂූරි (Shuri) තමන්ගේ මවගේ සහ සහෝදරයාගේ අහිමි වීම් මැද බ්ලැක් පැන්තර් සන්නාහය ඇඳ නැමෝර් සමඟ කරන සටන විශිෂ්ටයි. චිත්‍රපටය ආරම්භයේ සහ අවසානයේ චැඩ්වික් වෙනුවෙන් දක්වන උපහාර දර්ශන ප්‍රේක්ෂකයන්ගේ නෙතට කඳුළු උනන සුළුයි." },
+            { id: "quantumania", phase: "Phase 5", year: "2023", title: "Ant-Man 3", rating: "3.6", bg: "from-slate-950 via-indigo-900 to-slate-950", poster: "at3.jpeg", watch: "https://www.netflix.com/title/81514053", quote: "I don't have to win. We both just have to lose.", review: "MCU හි මීළඟ මහා දුෂ්ටයා ලෙස හඳුන්වා දුන් කෑං (Kang the Conqueror) ගේ සැබෑ බලය සහ ක්වන්ටම් මානයේ පවතින අභ්‍යවකාශ බඳු නගර පෙන්නුම් කරන චිත්‍රපටය. ස්කොට් ලෑන්ග් සහ ඔහුගේ පවුලේ අය වැරදීමකින් ක්වන්ටම් මානයට ඇද වැටෙන අතර එහිදී කෑංගේ අධිරාජ්‍යයට එරෙහිව සටන් කරන කැරලිකරුවන්ට උදව් කිරීමට සිදුවෙනවා. ජොනතන් මේජර්ස් කෑං ලෙස දැක්වූ رංගනය බලගතු වුවද, දුර්වල CGI සහ කතාවේ ඇති බාල ස්වභාවය නිසා විචාරක පැසසුම් අඩු විය. කෑං කවුන්සිලය (Council of Kangs) වැදගත් වේ." },
+            { id: "gotg-3", phase: "Phase 5", year: "2023", title: "Guardians of the Galaxy 3", rating: "4.8", bg: "from-slate-950 via-fuchsia-900 to-slate-950", poster: "gg3.jpeg", watch: "https://www.netflix.com/title/81514054", quote: "No, Pete. I didn't save your life. You saved mine.", review: "ජේම්ස් ගන් විසින් Guardians කණ්ඩායමේ අවසානය සනිටුහන් කරමින් හැදූ මෑතකදී ආපු හොඳම සහ හැඟීම්බරම mාස්ටර්පීස් එකක්. මෙවර කතාව espionage ප්‍රධාන වශයෙන් ගෙතෙන්නේ රොකට් රකූන්ගේ අතීතයේ සිදුවූ අමානුෂික සත්ව පරීක්ෂණ සහ ඔහුව නිර්මාණය කළ හයි ඉවොලූෂනරි (High Evolutionary) නම් අනුකම්පාවක් නැති දුෂ්ටයා වටායි. රොකට්ගේ පරණ මිතුරන් mියයන දර්ශන සහ Guardiansලා ඔහුව බේරා ගැනීමට කරන සටන් අතිශය සංවේදීයි. සිනමාපටය පුරාම ඇති ඇක්ෂන්, විශේෂයෙන්ම එකම ෂොට් එකකින් ගන්නා කොරිඩෝ සටන (Hallway Fight) සිනමා ඉතිහාසයේ විශිෂ්ටතම එකක් ලෙස සැලකෙනවා. කණ්ඩායමේ සාමාජිකයන් ලස්සනට වෙන්වී යන සර්ව සම්පූර්ණ අවසානයක් මෙහි අන්තර්ගතයි." },
+            { id: "the-marvels", phase: "Phase 5", year: "2023", title: "The Marvels", rating: "3.2", bg: "from-slate-950 via-sky-900 to-slate-950", poster: "marvels.jpeg", watch: "https://www.netflix.com/title/81614055", quote: "Higher. Further. Faster. Together.", review: "කැප්ටන් mැක්සිmම් (කැරොල්), mොනිකา رm්බෝ සහ කmලා ඛාන් (Ms. Marvel) යන තිදෙනාගේ බලයන් එකිනෙකට පැටලී, ඔවුන් බලය පාවිච්චි කරන හැmවිටm ස්ථාන mාරු වීම (Teleportation) සිදුවන ආකාරය වටා ගෙතුණු සිනmාපටයක්. මෙහි ඇති ස්ථාන mාරු වෙmින් කරන සටන් ක්‍රmවේදයන් ඉතාmත් නැවුම් සහ විනෝදජනක ස්වභාවයක් ගන්නවා. කmලා ඛාන්ගේ පවුලේ අයගේ හාස්‍යජනක දර්ශන රසවත් වුවද, දුර්වල සතුරා සහ කෙටි කථා පුවත නිසා බොක්ස් ඔෆිස් වාර්තා අතින් මෙය Marvel ඉතිහාසයේ දැවැන්තm පසුබෑමක් බවට පත්වුණා. නමුත් එක්ස්-mෑන් (X-Men) විශ්වයට සම්බන්ධ වන දර්ශනය රසිකයන්ට බලාපොරොත්තුවක් දුන්නා." },
+            { id: "deadpool-wolverine", phase: "Phase 5", year: "2024", title: "Deadpool & Wolverine", rating: "4.8", bg: "from-slate-950 via-red-950 to-slate-950", poster: "dw.jpeg", watch: "https://www.netflix.com/title/81725460", quote: "Let's f***ing go!", review: "මුළු Marvel සිනමා විශ්වයm නැවතත් පණ ගැන්වූ, R-Rated කාණ්ඩයේ දැවැන්තm බොක්ස් ඔෆිස් වාර්තා තැබූ ලෙජන්ඩරි චිත්‍රපටය. رයන් රෙනොල්ඩ්ස්ගේ ඩෙඩ්පූල් සහ හියු ජැක්mන්ගේ අmරණීය වුල්වරින් එකට එකතු වී TVA එකෙන් සහ වොයිඩ් (Void) mානයෙන් මුළු විශ්වයm බේරා ගැනීමට ගන්නා උත්සාහය මෙහි දැක්වෙනවා. පැරණි ෆොක්ස් (Fox) චිත්‍රපටවල සිටි බ්ලේඩ්, ඉලෙක්ට්‍රා සහ ගැm්බිට් වැනි චරිත රැසකගේ ආගmනය (Cameos) රසිකයන්ව උන්mාදයට පත් කළා. පට්ටm කුණුහරුප කොmඩි, ලේ වැගිරෙන ප්‍රචණ්ඩ සටන් සහ වීරයන් දෙදෙනා අතර ඇතිවන සුපිරි සබඳතාවය නිසා මෙය mෑත යුගයේ බිහිවූ හොඳm Marvel චිත්‍රපටය ලෙස සලකනු ලබනවා." }
+        ];
+
+        let currentPhase = 'all';
+        let searchQuery = '';
+        let minRating = 'all';
+        let sortOrder = 'asc';
+        let scrollTween;
+        let audioEnabled = true;
+
+        const container = document.getElementById("timeline-container");
+        const cursor = document.getElementById("custom-cursor");
+
+        // WEB AUDIO API - INTERACTIVE PROCEDURAL UI SOUNDS
+        let audioCtx;
+        function playUISound(type) {
+            if (!audioEnabled) return;
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'hover') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.05);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById("audio-btn").innerText = audioEnabled ? "🔊 SOUND: ON" : "🔇 SOUND: OFF";
+            document.getElementById("audio-btn").className = audioEnabled ? 
+                "text-xs font-mono border border-white/10 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-all text-slate-400" :
+                "text-xs font-mono border border-red-500/30 px-3 py-1 rounded-full bg-red-500/10 transition-all text-red-400";
+        }
+
+        // INTERACTIVE CURSOR GLOW EVENT LISTENERS
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        function renderTimeline() {
+            container.innerHTML = '';
+
+            // Apply phase, rating, and text filters
+            let filteredMovies = marvelMovies.filter(movie => {
+                const matchesPhase = currentPhase === 'all' || movie.phase === currentPhase;
+                const matchesSearch = movie.title.toLowerCase().includes(searchQuery.toLowerCase());
+                const matchesRating = minRating === 'all' || parseFloat(movie.rating) >= parseFloat(minRating);
+                return matchesPhase && matchesSearch && matchesRating;
+            });
+
+            // Apply Sorting
+            filteredMovies.sort((a, b) => {
+                return sortOrder === 'asc' ? parseInt(a.year) - parseInt(b.year) : parseInt(b.year) - parseInt(a.year);
+            });
+
+            if (filteredMovies.length === 0) {
+                container.innerHTML = `<div class="text-slate-500 font-mono text-lg pl-12">No movies found matching your criteria...</div>`;
+                if(scrollTween) scrollTween.kill();
+                document.getElementById("timeline-progress").style.w = "0%";
+                ScrollTrigger.refresh();
+                return;
+            }
+
+            filteredMovies.forEach((movie, index) => {
+                const globalIndex = marvelMovies.findIndex(m => m.id === movie.id);
+                
+                const card = document.createElement("div");
+                card.className = "w-[540px] h-[350px] bg-slate-950/80 border border-white/10 rounded-2xl p-6 flex gap-6 group relative overflow-hidden backdrop-blur-sm shadow-2xl transition-all duration-300 hover:border-red-500/40 shrink-0";
+                
+                // Add card hover audio interactions and cursor enhancements
+                card.addEventListener('mouseenter', () => {
+                    playUISound('hover');
+                    cursor.classList.add('hovered');
+                    cursor.innerText = "VIEW";
+                });
+                card.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('hovered');
+                    cursor.innerText = "";
+                });
+
+                card.innerHTML = `
+                    <div class="w-2/5 h-full rounded-xl overflow-hidden bg-slate-900 border border-white/5 relative shadow-md shrink-0">
+                        <img src="${movie.poster}" alt="${movie.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                    </div>
+                    <div class="w-3/5 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-3xl font-black text-white/10 font-mono select-none">${globalIndex + 1 < 10 ? '0' + (globalIndex + 1) : globalIndex + 1}</span>
+                                <div class="flex gap-2">
+                                    <span class="text-[10px] font-mono bg-red-500/10 border border-red-500/20 px-1.5 py-0.5 rounded text-red-400">${movie.phase}</span>
+                                    <span class="text-xs font-mono font-bold bg-white/10 px-2 py-0.5 rounded text-amber-400">${movie.year}</span>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-black uppercase tracking-tight mb-1 group-hover:text-red-400 transition-colors line-clamp-2">${movie.title}</h3>
+                            <p class="text-xs font-serif italic text-slate-400 border-l border-white/20 pl-2 line-clamp-2">"${movie.quote}"</p>
+                        </div>
+                        <div>
+                            <div class="text-amber-400 text-xs mb-3">⭐ ${movie.rating} / 5.0</div>
+                            <div class="flex gap-2">
+                                <button onclick="showReviewByID('${movie.id}')" class="w-1/2 py-2.5 rounded-xl bg-white/5 border border-white/10 font-mono text-[11px] uppercase tracking-wider transition-all duration-300 hover:bg-white/10">
+                                    Review
+                                </button>
+                                <a href="${movie.watch}" target="_blank" onclick="playUISound('click')" class="w-1/2 py-2.5 rounded-xl bg-red-600/20 border border-red-500/30 font-mono text-[11px] font-bold text-center uppercase tracking-wider transition-all duration-300 hover:bg-red-600 hover:text-white flex items-center justify-center gap-1">
+                                    Watch Now 🍿
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            initGSAP();
+        }
+
+        function initGSAP() {
+            if (scrollTween) scrollTween.kill();
+
+            scrollTween = gsap.to("#timeline-container", {
+                x: () => -(container.scrollWidth - window.innerWidth),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#timeline-trigger",
+                    pin: true,
+                    scrub: 1,
+                    end: () => "+=" + container.scrollWidth,
+                    invalidateOnRefresh: true,
+                    onUpdate: (self) => {
+                        // Dynamically update custom timeline top progress bar
+                        document.getElementById("timeline-progress").style.width = (self.progress * 100) + "%";
+                    }
+                }
+            });
+
+            ScrollTrigger.refresh();
+        }
+
+        function filterMovies(phase) {
+            playUISound('click');
+            currentPhase = phase;
+            
+            const tabs = document.querySelectorAll('#filter-tabs button');
+            tabs.forEach(tab => {
+                tab.className = "phase-tab px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-400 font-mono text-xs hover:border-white/30 transition-all";
+            });
+            event.target.className = "phase-tab px-4 py-1.5 rounded-full border border-red-500 bg-red-500/10 text-white font-mono text-xs transition-all";
+
+            renderTimeline();
+        }
+
+        function updateAdvancedFilters() {
+            playUISound('click');
+            minRating = document.getElementById("rating-filter").value;
+            sortOrder = document.getElementById("sort-order").value;
+            renderTimeline();
+        }
+
+        document.getElementById("movie-search").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderTimeline();
+        });
+
+        function showReviewByID(movieID) {
+            playUISound('click');
+            const movie = marvelMovies.find(m => m.id === movieID);
+            if (!movie) return;
+            
+            const panel = document.getElementById("review-panel");
+            
+            document.getElementById("review-title").innerText = movie.title;
+            document.getElementById("review-quote").innerText = `“${movie.quote}”`;
+            document.getElementById("review-year").innerText = movie.year;
+            document.getElementById("review-rating").innerText = movie.rating + " / 5.0";
+            document.getElementById("review-text").innerText = movie.review;
+            
+            // Apply Dynamic Theme Background Smoothly
+            panel.className = `py-24 px-6 md:px-12 bg-gradient-to-b ${movie.bg} transition-all duration-700 border-t border-white/10 relative overflow-hidden`;
+            panel.classList.remove("hidden");
+            document.getElementById("back-to-timeline").classList.remove("hidden");
+            document.getElementById("back-to-timeline").classList.add("flex");
+
+            // Text Reveal Animation activation
+            const textElements = panel.querySelectorAll('.reveal-text');
+            textElements.forEach(el => el.classList.remove('active'));
+
+            setTimeout(() => {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                textElements.forEach((el, i) => {
+                    setTimeout(() => { el.classList.add('active'); }, i * 150);
+                });
+            }, 100);
+        }
+
+        function scrollToTimeline() {
+            playUISound('click');
+            document.getElementById("timeline-trigger").scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => {
+                document.getElementById("back-to-timeline").classList.remove("flex");
+                document.getElementById("back-to-timeline").classList.add("hidden");
+            }, 500);
+        }
+
+        renderTimeline();
+    </script>
+</body>
+</html>
